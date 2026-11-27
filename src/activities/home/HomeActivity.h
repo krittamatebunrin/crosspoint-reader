@@ -39,12 +39,10 @@ class HomeActivity final : public Activity {
   const bool cleanInitialRefresh;
 
   // Convert HomeMenuItem to menu index (used in onEnter)
-  static int menuItemToIndex(HomeMenuItem item, bool hasOpdsUrl) {
-    int i = 0;
-    if (item == HomeMenuItem::FILE_BROWSER) return i;
-    ++i;
-    if (item == HomeMenuItem::LIBRARY) return i;
-    ++i;
+  static int menuItemToIndex(HomeMenuItem item, bool hasOpdsUrl, bool libraryFirst) {
+    if (item == HomeMenuItem::FILE_BROWSER) return libraryFirst ? 1 : 0;
+    if (item == HomeMenuItem::LIBRARY) return libraryFirst ? 0 : 1;
+    int i = 2;
     if (item == HomeMenuItem::OPDS_BROWSER) return hasOpdsUrl ? i : 0;
     if (hasOpdsUrl) ++i;
     if (item == HomeMenuItem::FILE_TRANSFER) return i;
@@ -54,10 +52,10 @@ class HomeActivity final : public Activity {
   }
 
   // Convert menu index to HomeMenuItem (used in loop)
-  static HomeMenuItem indexToMenuItem(int idx, bool hasOpdsUrl) {
-    int i = 0;
-    if (idx == i++) return HomeMenuItem::FILE_BROWSER;
-    if (idx == i++) return HomeMenuItem::LIBRARY;
+  static HomeMenuItem indexToMenuItem(int idx, bool hasOpdsUrl, bool libraryFirst) {
+    if (idx == 0) return libraryFirst ? HomeMenuItem::LIBRARY : HomeMenuItem::FILE_BROWSER;
+    if (idx == 1) return libraryFirst ? HomeMenuItem::FILE_BROWSER : HomeMenuItem::LIBRARY;
+    int i = 2;
     if (hasOpdsUrl && idx == i++) return HomeMenuItem::OPDS_BROWSER;
     if (idx == i++) return HomeMenuItem::FILE_TRANSFER;
     if (idx == i) return HomeMenuItem::SETTINGS_MENU;

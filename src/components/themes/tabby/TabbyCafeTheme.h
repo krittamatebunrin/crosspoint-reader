@@ -31,4 +31,5 @@ class TabbyCafeTheme : public LyraTheme {
                       const std::function<std::string(int index)>& buttonLabel,
                       const std::function<UIIcon(int index)>& rowIcon) const override;
   bool homeShowsButtonHints() const override { return false; }
+  bool homeListsLibraryFirst() const override { return true; }  // matches the picture
 };
